@@ -1,10 +1,6 @@
 node_modules/
 dist/
 
-# Internal planning / sprint tooling
-sg-firm/
-AGENTS.md
-
 # Beads / Dolt files (added by bd init)
 .beads/
 .dolt/
