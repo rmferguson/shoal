@@ -10,7 +10,6 @@ members:
   - name: architect
     role: "Cross-cutting design decisions, provider interfaces, spec"
     owns:
-      - "shoal-jira-spec.md"
       - "src/index*.ts"
       - "src/config.ts"
       - "*.md"

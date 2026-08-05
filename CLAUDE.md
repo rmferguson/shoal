@@ -2,8 +2,6 @@
 
 Shoal is an open-source local MCP server for Jira. It is positioned as the quality alternative to Atlassian's official server (`mcp.atlassian.com`), which has unfixed correctness bugs and auth fragility across AI clients.
 
-**Full spec:** `shoal-jira-spec.md`
-
 ---
 
 ## What it is

@@ -4,7 +4,6 @@ dist/
 # Internal planning / sprint tooling
 sg-firm/
 AGENTS.md
-shoal-jira-spec.md
 
 # Beads / Dolt files (added by bd init)
 .beads/
