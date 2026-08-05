@@ -16,3 +16,5 @@ These are bugs in `mcp.atlassian.com` that Shoal fixes or explicitly does not ad
 | #136 | @mentions stripped in comments | Fixed (ADF mention nodes) |
 | #148 | OAuth discovery missing RFC 9728 | N/A (local stdio, no OAuth) |
 | #138 | No dev panel (linked PRs/branches) | N/A (requires non-Jira app links) |
+| — | Issue linking (`createJiraIssueLink`, `getJiraIssueLinkTypes`) | Proactive addition, not an Atlassian-tracked bug |
+| — | Epic shortcuts (`createJiraEpic`, `assignIssueToEpic`) | Proactive addition, not an Atlassian-tracked bug |
