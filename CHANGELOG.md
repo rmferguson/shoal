@@ -6,10 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-08-05
+
 ### Added — Jira tools
 
 - `createJiraEpic` — shortcut for creating an epic without needing to know `issueType: "Epic"` or the `customfield_10011` epic-name mapping
 - `assignIssueToEpic` — shortcut for assigning an issue to an epic; tries the `parent` field and falls back to `customfield_10014` for legacy classic projects automatically
+- `getJiraIssueTypes` — discovers a project's exact issue type names (including a `subtask` flag) via `GET /issue/createmeta/{projectKey}/issuetypes`; `createJiraIssue` and `updateJiraIssue` error responses now include a `hint` pointing to it when an `issuetype`/`parent` combination is rejected
+
+### Fixed
+
+- `getJiraIssue` now surfaces `issuelinks` in its response
+- Empty-body handling in the Jira client now checks actual response body content instead of trusting HTTP 204 status alone
 
 ## [1.0.0] - 2026-07-02
 
