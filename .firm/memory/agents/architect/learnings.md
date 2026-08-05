@@ -14,5 +14,9 @@
 ## Preferences
 - (none yet)
 
+## Gotchas (continued)
+- `tsc` preserves a leading shebang line verbatim on emit into `dist/`, but does not carry over or set the executable permission bit — a fresh build always produces `dist/index.js` as `-rw-r--r--`. A bin entrypoint needs an explicit `chmod +x` appended to the build script (`"build": "tsc && chmod +x dist/index.js"`), not just the shebang line (added: 2026-08-05, dispatch: 1.1.0-release-prep)
+- A missing shebang on a Node bin entrypoint doesn't fail with a Node error — the OS falls back to shell interpretation (ENOEXEC → bash), producing a confusing `import: command not found` rather than any hint the shebang is the actual problem (added: 2026-08-05, dispatch: 1.1.0-release-prep)
+
 ## Cross-Agent Notes
 - (none yet)
