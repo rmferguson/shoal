@@ -134,12 +134,6 @@ Do not use TodoWrite, TaskCreate, or markdown TODO lists. Use `gh` only.
 
 ---
 
-## Atlassian server bugs
-
-See `ISSUES.md` for the full list of bugs fixed in Shoal vs. `mcp.atlassian.com`.
-
----
-
 ## Project Context
 
 - Stack: TypeScript / Node.js 22, @modelcontextprotocol/sdk, Zod, Vitest
