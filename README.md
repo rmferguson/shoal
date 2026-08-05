@@ -1,5 +1,9 @@
 # Shoal — Jira MCP Server
 
+[![npm version](https://img.shields.io/npm/v/@aquarium-tools/shoal.svg)](https://www.npmjs.com/package/@aquarium-tools/shoal)
+[![CI](https://github.com/rmferguson/shoal/actions/workflows/ci.yml/badge.svg)](https://github.com/rmferguson/shoal/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
 A local MCP server for Jira that works correctly. Built as a quality alternative to Atlassian's official server, which has unfixed bugs in issue creation, pagination, custom fields, and comment handling.
 
 ## What's fixed
