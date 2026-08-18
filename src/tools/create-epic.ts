@@ -2,6 +2,7 @@ import { z } from "zod";
 import { JiraClient } from "../jira/client.js";
 import { plainTextToAdf } from "./adf-utils.js";
 import { toToolError } from "../jira/errors.js";
+import { hintForIssueError } from "./issue-type-hints.js";
 
 export const CreateEpicInput = z.object({
   projectKey: z.string().describe("Jira project key, e.g. PROJ"),
@@ -10,8 +11,10 @@ export const CreateEpicInput = z.object({
     .string()
     .optional()
     .describe(
-      "Epic name (classic projects only) — the short label shown on the epic chip, separate from summary. " +
-        "Sets customfield_10011. Not used by next-gen (team-managed) projects."
+      "Epic name (classic projects only) — the short label shown on the epic chip, separate from " +
+      "summary. Sets customfield_10011. Before setting this, call getJiraProjects to check the " +
+      "project's style field — next-gen (team-managed) projects reject this field outright; only " +
+      "classic projects accept it."
     ),
   description: z.string().optional().describe("Epic description (plain text; will be wrapped in ADF)"),
   assigneeAccountId: z.string().optional().describe("Atlassian account ID of the assignee"),
@@ -51,6 +54,8 @@ export async function createJiraEpic(input: CreateEpicInput, client: JiraClient)
     );
     return { key: result.key, id: result.id, url: result.self };
   } catch (err) {
-    return toToolError(err, "Request timed out creating epic.");
+    const base = toToolError(err, "Request timed out creating epic.") as Record<string, unknown>;
+    const hint = hintForIssueError(err, { projectKey: projectKey.trim().toUpperCase(), epicName });
+    return hint ? { ...base, hint } : base;
   }
 }

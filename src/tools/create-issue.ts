@@ -39,7 +39,12 @@ export const CreateIssueInput = z.object({
   epicName: z
     .string()
     .optional()
-    .describe("Epic name (classic projects only) — the short label shown on the epic chip, separate from summary. Set this when issueType is 'Epic' on a classic Jira project (sets customfield_10011)."),
+    .describe(
+      "Epic name (classic projects only) — the short label shown on the epic chip, separate from " +
+      "summary. Set this when issueType is 'Epic' on a classic Jira project (sets customfield_10011). " +
+      "Before setting this, call getJiraProjects to check the project's style field — next-gen " +
+      "(team-managed) projects reject this field outright; only classic projects accept it."
+    ),
   customFields: z
     .record(z.unknown())
     .optional()
