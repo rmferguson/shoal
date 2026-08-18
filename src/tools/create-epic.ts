@@ -11,8 +11,10 @@ export const CreateEpicInput = z.object({
     .string()
     .optional()
     .describe(
-      "Epic name (classic projects only) — the short label shown on the epic chip, separate from summary. " +
-        "Sets customfield_10011. Not used by next-gen (team-managed) projects."
+      "Epic name (classic projects only) — the short label shown on the epic chip, separate from " +
+      "summary. Sets customfield_10011. Before setting this, call getJiraProjects to check the " +
+      "project's style field — next-gen (team-managed) projects reject this field outright; only " +
+      "classic projects accept it."
     ),
   description: z.string().optional().describe("Epic description (plain text; will be wrapped in ADF)"),
   assigneeAccountId: z.string().optional().describe("Atlassian account ID of the assignee"),
