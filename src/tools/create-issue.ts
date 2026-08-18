@@ -80,7 +80,7 @@ export async function createJiraIssue(input: CreateIssueInput, client: JiraClien
     return { key: result.key, id: result.id, url: result.self };
   } catch (err) {
     const base = toToolError(err, "Request timed out creating issue.") as Record<string, unknown>;
-    const hint = hintForIssueError(err, { projectKey: projectKey.trim().toUpperCase(), issueType, parent });
+    const hint = hintForIssueError(err, { projectKey: projectKey.trim().toUpperCase(), issueType, parent, epicName });
     return hint ? { ...base, hint } : base;
   }
 }
