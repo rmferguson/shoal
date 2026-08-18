@@ -2,6 +2,7 @@ import { z } from "zod";
 import { JiraClient } from "../jira/client.js";
 import { plainTextToAdf } from "./adf-utils.js";
 import { toToolError } from "../jira/errors.js";
+import { hintForIssueError } from "./issue-type-hints.js";
 
 export const CreateEpicInput = z.object({
   projectKey: z.string().describe("Jira project key, e.g. PROJ"),
@@ -51,6 +52,8 @@ export async function createJiraEpic(input: CreateEpicInput, client: JiraClient)
     );
     return { key: result.key, id: result.id, url: result.self };
   } catch (err) {
-    return toToolError(err, "Request timed out creating epic.");
+    const base = toToolError(err, "Request timed out creating epic.") as Record<string, unknown>;
+    const hint = hintForIssueError(err, { projectKey: projectKey.trim().toUpperCase(), epicName });
+    return hint ? { ...base, hint } : base;
   }
 }
