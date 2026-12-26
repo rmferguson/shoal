@@ -164,7 +164,7 @@ export function registerJiraTools(server: McpServer): void {
     "List all issue link types configured in this Jira instance (e.g. Blocks, Relates, Duplicate). " +
       "Call this before createJiraIssueLink to discover valid link type names.",
     GetIssueLinkTypesInput,
-    (_input) => getJiraIssueLinkTypes(client)
+    () => getJiraIssueLinkTypes(client)
   );
 
   registerTool(

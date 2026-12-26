@@ -14,7 +14,7 @@ Bug reports and feature requests go in [GitHub Issues](https://github.com/rmferg
 2. Install dependencies: `npm install`
 3. Make your changes
 4. Add or update tests — every tool has a corresponding test file in `src/__tests__/`
-5. Run `npm test` and `npm run typecheck` — both must pass
+5. Run `npm test`, `npm run lint` and `npm run typecheck` — all must pass
 6. Open a PR against `main`
 
 ## Development
@@ -22,6 +22,7 @@ Bug reports and feature requests go in [GitHub Issues](https://github.com/rmferg
 ```bash
 npm run dev          # run the server from source
 npm test             # run test suite (Vitest)
+npm run lint         # ESLint
 npm run typecheck    # type-check without building
 npm run build        # compile to dist/
 ```
